@@ -339,6 +339,42 @@ html{scroll-padding-top:66px}
 .cmp td{display:block;padding:0;border:none}
 .cmp td:last-child{text-align:left;white-space:normal;margin-top:.25em;padding-left:0;color:var(--orange);font-weight:700}
 }
+
+/* О КЛУБЕ / ВНУТРИ / РЕЗУЛЬТАТ */
+.about-pills{display:flex;flex-wrap:wrap;gap:.5em;margin-top:1.3rem}
+.about-pills span{font-size:.8rem;font-weight:600;padding:.45em 1em;border-radius:999px;background:#fff;border:1px solid var(--cream-line);color:var(--ink)}
+.about-pills span.no{background:transparent;color:var(--ink-mute);text-decoration:line-through;text-decoration-color:var(--orange)}
+.about-q{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,18px)}
+.about-q div{background:#fff;border:1px solid var(--cream-line);border-radius:var(--r-md);padding:clamp(20px,2.4vw,28px);font-size:1.02rem;line-height:1.45;color:var(--ink)}
+.about-q div b{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:2.2rem;line-height:.9;color:var(--orange);margin-bottom:.35em}
+@media(max-width:760px){.about-q{grid-template-columns:1fr}}
+.in-start{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,3vw,40px);align-items:center;border-radius:var(--r-lg);padding:clamp(26px,3.4vw,44px);background:linear-gradient(135deg,rgba(236,89,42,.2),rgba(236,89,42,.05));border:1px solid rgba(236,89,42,.45);margin-bottom:clamp(14px,1.6vw,18px)}
+.in-start h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:.95;text-transform:uppercase;margin:.35em 0 .4em}
+.in-start p{color:var(--on-dark-soft);font-size:.98rem}
+.in-domains{display:flex;flex-direction:column;gap:.45em;list-style:none;counter-reset:d}
+.in-domains li{counter-increment:d;display:flex;gap:.8em;align-items:baseline;padding:.6em .9em;border-radius:var(--r-sm);background:rgba(19,18,17,.55);border:1px solid var(--dark-line);font-size:.95rem}
+.in-domains li::before{content:counter(d,decimal-leading-zero);font-family:'Bebas Neue',Impact,sans-serif;font-size:1.3rem;line-height:1;color:var(--orange)}
+@media(max-width:760px){.in-start{grid-template-columns:1fr}}
+.in-ico{font-size:1.5rem;line-height:1;margin-bottom:.55em}
+.in-item{padding-top:.85em;margin-top:.85em;border-top:1px solid var(--dark-line)}
+.dept h3+.in-item{border-top:0;margin-top:0;padding-top:0}
+.in-item h4{font-size:1rem;font-weight:700;color:var(--on-dark);margin-bottom:.25em;line-height:1.35}
+.in-item h4 small{font-weight:500;color:var(--orange);font-size:.8rem;margin-left:.35em;white-space:nowrap}
+.in-item p{font-size:.93rem!important}
+.dept.wide{grid-column:1/-1}
+.in-trainings{margin-bottom:clamp(14px,1.6vw,18px)}
+.in-link{margin-top:.7em}
+.in-link a{color:var(--orange);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(236,89,42,.45)}
+.in-soon{display:flex;gap:1em;align-items:center;margin-top:clamp(14px,1.6vw,18px);padding:1.1em 1.4em;border-radius:var(--r-md);border:1px dashed rgba(236,89,42,.6);color:var(--on-dark)}
+.in-soon b{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);white-space:nowrap}
+.res-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,18px)}
+.res-list li{position:relative;background:#fff;border:1px solid var(--cream-line);border-radius:var(--r-md);padding:1.2em 1.3em 1.2em 3.4em;line-height:1.45;color:var(--ink)}
+.res-list li::before{content:"";position:absolute;left:1.15em;top:1.2em;width:1.45em;height:1.45em;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/62% no-repeat}
+@media(max-width:700px){.res-list{grid-template-columns:1fr}}
+.why-plate{margin-top:clamp(40px,6vw,64px);border-radius:var(--r-lg);background:var(--orange);color:#fff;padding:clamp(30px,4.5vw,56px)}
+.why-plate .eyebrow{color:rgba(255,255,255,.8)}
+.why-plate p{margin-top:.6em;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.35;font-weight:600;letter-spacing:-.01em;max-width:860px}
+.why-plate p em{font-style:normal;border-bottom:2px solid rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
@@ -347,6 +383,8 @@ html{scroll-padding-top:66px}
     <a href="#top" class="nav-brand"><span class="dot"></span>Андрей Боярин</a>
     <ul class="nav-links">
       <li><a href="#video">Видео</a></li>
+      <li><a href="#about">О клубе</a></li>
+      <li><a href="#inside">Внутри</a></li>
       <li><a href="#training">Тренинг</a></li>
       <li><a href="#reviews">Отзывы</a></li>
       <li><a href="#join">Тарифы</a></li>
@@ -388,6 +426,19 @@ html{scroll-padding-top:66px}
     </div>
     <div class="video-frame"><button class="video-play has-poster" data-kin="kcMBjJ7RvjEiHG2nPNsaiM" aria-label="Смотреть видео" style="background-image:url(../img/vsl-poster2.jpg)"><span class="play-btn"></span></button></div>
     <div class="hero-cta"><a class="btn" href="#join">Начать сейчас</a></div>
+  </div>
+</section>
+
+<!-- О ЧЁМ КЛУБ -->
+<section class="s-light s-pad" id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">О чём клуб</span><h2 class="h-sec">Разобраться, почему ты живёшь так, как живёшь</h2><p class="lead">Это пространство, где ты перестаёшь гадать и начинаешь видеть механику: что именно в тебе запускает одни и те же решения, реакции и ошибки.</p></div>
+    <div class="about-q">
+      <div><b>01</b>Почему понимаешь, что тебе плохо, — и годами продолжаешь выбирать то же самое.</div>
+      <div><b>02</b>Почему в отношениях повторяются одни и те же сценарии.</div>
+      <div><b>03</b>Откуда срывы, тревога и самообман, которые возвращаются снова и снова.</div>
+    </div>
+    <div class="about-pills"><span>Психология</span><span>Нейробиология</span><span>Практика</span><span class="no">Эзотерика</span><span class="no">Поиск виноватых родителей</span></div>
   </div>
 </section>
 
@@ -486,19 +537,100 @@ html{scroll-padding-top:66px}
   </div>
 </section>
 
-<!-- РАЗДЕЛЫ КЛУБА -->
-<section class="s-dark s-pad">
+<!-- ЧТО УЖЕ ЕСТЬ ВНУТРИ -->
+<section class="s-dark s-pad" id="inside">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Как устроено внутри</span><h2 class="h-sec">Что внутри клуба</h2><p class="lead">Клуб живёт в закрытом Telegram и в альтернативной платформе (работает без VPN). Тренинг открыт с первого дня.</p></div>
-    <div class="dept-grid">
-      <div class="dept"><h3>Тренинг от тревоги</h3><p>Пять блоков в записи: видео, аудио-практики, дневники, протоколы. В своём темпе.</p></div>
-      <div class="dept"><h3>Ежемесячные темы</h3><p>Новая большая тема каждый месяц — отношения, коммуникация и дальше по запросам участников.</p></div>
-      <div class="dept"><h3>Подкасты с разборами</h3><p>Разбираю реальные ситуации участников. Узнаёшь себя в чужих историях.</p></div>
-      <div class="dept"><h3>Закрытые эфиры</h3><p>Выхожу в прямой эфир, отвечаю на твои вопросы напрямую.</p></div>
-      <div class="dept"><h3>Разборы фильмов</h3><p>Кино через призму психологии — видишь механику людей там, где раньше видел сюжет.</p></div>
-      <div class="dept"><h3>Сообщество и куратор</h3><p>Закрытый чат, где люди тянут ту же работу. Куратор с психологическим образованием направит.</p></div>
+    <div class="sec-head"><span class="eyebrow">Что уже есть внутри</span><h2 class="h-sec">Заходишь — и всё это сразу доступно</h2><p class="lead">Клуб живёт в закрытом Telegram и на альтернативной платформе (работает без VPN). Всё в записи, проходишь в своём темпе.</p></div>
+
+    <div class="in-start">
+      <div>
+        <span class="eyebrow">🧩 Старт</span>
+        <h3>«Схемы. Найди свою»</h3>
+        <p>5 видео по доменам схем. Ты находишь свои схемы — глубинные убеждения, которые управляют твоими реакциями. С этого начинается всё остальное.</p>
+      </div>
+      <ol class="in-domains">
+        <li>Автономия</li>
+        <li>Связь и отвержение</li>
+        <li>Границы</li>
+        <li>Жёсткие стандарты</li>
+        <li>Направленность на других</li>
+      </ol>
     </div>
-  <div class="mt"><a class="btn" href="#join">Открыть доступ</a></div>
+
+    <div class="dept-grid in-trainings">
+      <div class="dept">
+        <div class="in-ico">🫁</div><h3>Тренинг от тревоги</h3>
+        <p>Пять блоков в записи: диагностика, саморегуляция, эмоции, схемы и работа с травмой. Видео, аудио-практики, дневники и протоколы — проходишь в своём темпе.</p>
+        <p class="in-link"><a href="#training">Программа тренинга ↓</a></p>
+      </div>
+      <div class="dept">
+        <div class="in-ico">🔗</div><h3>Тренинг «Созависимые отношения» <small style="font-family:Inter;font-size:.8rem;color:var(--orange);text-transform:none;letter-spacing:0">2 части · почти 2 часа</small></h3>
+        <p>Как формируется зависимость. Здоровая формула «мне от тебя нужно то, что ты готов дать». Разница мужского и женского выбора, гормоны без мифов, типажи мужчин в отношениях.</p>
+      </div>
+    </div>
+
+    <div class="dept-grid">
+      <div class="dept">
+        <div class="in-ico">🌱</div><h3>Фундамент</h3>
+        <div class="in-item"><h4>С чего начинается человек</h4><p>Как формируется личность и эго, как нервная система запоминает угрозу и любовь, откуда берутся искажения реальности.</p></div>
+        <div class="in-item"><h4>Честность как лекарство от страданий</h4><p>Травмы и импринты, два главных двигателя самообмана и правило взрослой психики «я никого не меняю».</p></div>
+      </div>
+      <div class="dept">
+        <div class="in-ico">🌍</div><h3>Картина мира <small style="font-family:Inter;font-size:.8rem;color:var(--orange);text-transform:none;letter-spacing:0">2 части</small></h3>
+        <p>Почему мы реагируем не на реальность, а на её прогноз в голове. Чем реальное «Я» отличается от адаптивного. Где заканчивается влияние прошлого и начинается твоя ответственность.</p>
+        <ul class="mt" style="margin-top:1em"><li>«Мы живём в симуляции»</li><li>«Я не знаю»</li><li>«Я причина всего»</li><li>«Агрессия как способ занять своё место»</li></ul>
+      </div>
+      <div class="dept wide">
+        <div class="in-ico">🧠</div><h3>Эмоции, психика и травма</h3>
+        <div class="dept-grid" style="margin-top:.4em">
+          <div class="in-item" style="border:0;margin:0;padding:0"><h4>Саморегуляция и работа с эмоциями</h4><p>Как работает испуг на уровне мозга и гормонов, откуда тревога в теле, как перестать сливаться со своими мыслями.</p></div>
+          <div class="in-item" style="border:0;margin:0;padding:0"><h4>Психика и травма</h4><p>Почему ты застреваешь в одной и той же боли, как тобой управляют через стыд, вину и страх, как детское «останусь один — умру» переходит во взрослые отношения.</p></div>
+          <div class="in-item" style="border:0;margin:0;padding:0"><h4>Погружение в травмирующее воспоминание</h4><p>Реконсолидация памяти, нейробиология травмы и почему терапия без этого не работает.</p></div>
+          <div class="in-item" style="border:0;margin:0;padding:0"><h4>Про ЖКТ</h4><p>Связь пищеварения и психического состояния.</p></div>
+        </div>
+      </div>
+      <div class="dept">
+        <div class="in-ico">❤️</div><h3>Месяц отношений</h3>
+        <div class="in-item"><h4>Опора на себя и любовь к себе</h4><p>Почему ты не на первом месте у себя, откуда берётся внешняя опора и из чего складывается реальная любовь к себе.</p></div>
+      </div>
+      <div class="dept">
+        <div class="in-ico">🧘</div><h3>Практики</h3>
+        <div class="in-item"><h4>Базовая медитация mindfulness</h4><p>3 раза в день.</p></div>
+        <div class="in-item"><h4>Медитация «Проработка опорных точек»</h4><p>3 раза в неделю.</p></div>
+        <div class="in-item"><h4>Дневник осознанности и таблица чувств</h4><p>С инструкцией, как ими пользоваться.</p></div>
+      </div>
+      <div class="dept wide">
+        <div class="in-ico">💬</div><h3>Сообщество</h3>
+        <div class="dept-grid g3" style="margin-top:.4em">
+          <p>Комментарии под каждым уроком и отдельный чат участников.</p>
+          <p>Можно задавать вопросы и получать обратную связь.</p>
+          <p>Навигация по клубу: понятно, с чего начать и куда двигаться дальше.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="in-soon"><b>🔜 Скоро</b><span>В ноябре — большая тема РПП, с практиками для самостоятельной проработки.</span></div>
+    <div class="mt"><a class="btn" href="#join">Открыть доступ</a></div>
+  </div>
+</section>
+
+<!-- РЕЗУЛЬТАТ -->
+<section class="s-light s-pad" id="result">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Результат</span><h2 class="h-sec">Какой результат ты получаешь</h2></div>
+    <ul class="res-list">
+      <li>Понимаешь свои схемы и видишь, откуда растут твои реакции, страхи и повторяющиеся сценарии.</li>
+      <li>Учишься замечать и называть свои эмоции, а не заглушать их едой, телефоном, отношениями или работой.</li>
+      <li>Получаешь рабочие инструменты саморегуляции: медитации и дневник, которые можно применять сразу.</li>
+      <li>Перестаёшь жить из позиции ребёнка и забираешь ответственность за свою жизнь себе.</li>
+      <li>Выстраиваешь опору на себя и понимаешь, как выглядят здоровые отношения без созависимости.</li>
+      <li>Становишься честнее с собой, а значит, меньше страдаешь.</li>
+    </ul>
+    <div class="why-plate">
+      <span class="eyebrow">Для чего это нужно</span>
+      <p>Чтобы перестать ходить по кругу. Чтобы прошлое перестало управлять твоими решениями, отношениями и состоянием. И чтобы у тебя появилась жизнь, в которой <em>ты сам для себя главный человек</em>.</p>
+    </div>
+    <div class="mt center"><a class="btn" href="#join">Хочу так жить</a></div>
   </div>
 </section>
 
@@ -630,7 +762,7 @@ html{scroll-padding-top:66px}
 <!-- ЦЕНА-РАЗВИЛКА -->
 <section class="s-light s-pad" id="join">
   <div class="wrap">
-    <div class="sec-head center"><h2 class="h-sec">Тарифы</h2><p class="lead">Один клуб, два способа зайти. Чем длиннее период — тем дешевле. Старт с 1 июля.</p></div>
+    <div class="sec-head center"><h2 class="h-sec">Тарифы</h2><p class="lead">Один клуб, два способа зайти. Чем длиннее период — тем дешевле.</p></div>
     <div class="price-grid two">
       <div class="pcard light">
         <div class="ptag">Месяц</div>
