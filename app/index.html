@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <header class="header">
@@ -145,8 +145,9 @@
         </h1>
         <p class="club-lead">Найти опору внутри и выйти из страхов — того, что в голове, что вокруг и что подумают люди. Жить по-своему: в ладу с собой, с близкими и с миром.</p>
         <div class="club-actions">
-          <a id="club-site" class="primary" href="https://learn.boarin.ru/club">На сайт клуба</a>
+          <a id="club-site" class="secondary" href="https://learn.boarin.ru/club">На сайт клуба</a>
           <button type="button" class="secondary" data-club-section="club-inside">Заглянуть внутрь</button>
+          <button type="button" class="primary" data-club-section="club-membership">Выбрать тариф</button>
         </div>
       </section>
 
@@ -334,17 +335,24 @@
         </ul>
       </section>
 
-      <section class="club-section club-membership" aria-labelledby="club-membership-title">
-        <h2 id="club-membership-title">Как вступить</h2>
-        <p>Оба варианта дают доступ к урокам, практикам, рабочим тетрадям и чату на оплаченный период.</p>
+      <section class="club-section club-membership" id="club-membership" aria-labelledby="club-membership-title">
+        <h2 id="club-membership-title" tabindex="-1">Вступить в клуб «Жить»</h2>
+        <p>Оба тарифа открывают все уроки, 13 медитаций и аудиопроработок, закрытые разборы и чат клуба.</p>
         <div class="club-prices">
-          <div class="club-price"><span>1 месяц</span><strong>4 000 ₽</strong></div>
-          <div class="club-price"><span>3 месяца</span><strong>10 000 ₽</strong></div>
+          <div class="club-price">
+            <h3>1 месяц</h3>
+            <strong>3 900 ₽</strong>
+            <span class="web-total">Картой со сбором Tribute <b>4 043,10 ₽</b></span>
+            <a class="primary" href="https://web.tribute.tg/s/1gmZ" data-telegram="https://t.me/tribute/app?startapp=s1gmZ">Вступить на месяц</a>
+          </div>
+          <div class="club-price">
+            <h3>3 месяца</h3>
+            <strong>9 900 ₽</strong>
+            <span class="web-total">Картой со сбором Tribute <b>10 217,10 ₽</b></span>
+            <a class="primary" href="https://web.tribute.tg/s/1gn0" data-telegram="https://t.me/tribute/app?startapp=s1gn0">Вступить на 3 месяца</a>
+          </div>
         </div>
-        <div class="club-actions">
-          <span data-club-join></span>
-          <span id="club-terms"></span>
-        </div>
+        <p class="club-renewal">Подписка продлевается автоматически на выбранный срок. Итоговую сумму с учётом способа оплаты покажет Tribute. Там же можно отключить продление.</p>
       </section>
     </article>
   </template>

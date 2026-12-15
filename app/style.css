@@ -85,7 +85,8 @@ h1:focus { outline: none; }
 .club-title-subtitle strong { color: var(--accent-ink); }
 .club-lead { grid-area: lead; max-width: 37rem; color: var(--muted); }
 .club-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.15rem; }
-.club-hero .club-actions { grid-area: actions; margin-top: 0; }
+.club-hero .club-actions { grid-area: actions; margin-top: 0; display: grid; grid-template-columns: 1fr 1.2fr; }
+.club-hero .club-actions .primary { grid-column: 1 / -1; }
 .club-portrait { grid-area: portrait; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; mask-image: linear-gradient(#000 77%, transparent 100%); }
 .club-section { margin-top: clamp(2.2rem, 6vw, 3.7rem); scroll-margin-top: 1rem; }
 .club-section h2 { font-size: clamp(1.85rem, 4.5vw, 2.85rem); margin-bottom: .85rem; }
@@ -138,9 +139,12 @@ h1:focus { outline: none; }
 .club-fit { margin: 0; padding-inline-start: 1.2rem; max-width: 45rem; color: var(--muted); }
 .club-fit li::marker { color: var(--accent-ink); }
 .club-membership { padding: clamp(1rem, 4vw, 1.8rem); border: 1px solid var(--line); border-radius: .85rem; background: var(--surface); }
-.club-prices { max-width: 33rem; }
-.club-price { display: grid; gap: .2rem; background: var(--bg); }
-.club-price span { color: var(--muted); font-size: .82rem; }
+.club-prices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.club-price { display: grid; gap: .4rem; background: var(--bg); }
+.club-price h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.club-price span, .club-renewal { color: var(--muted); font-size: .85rem; }
+.club-price .primary { margin-top: .6rem; }
+.club-renewal { margin-top: 1rem; }
 .club-price strong { font: 600 clamp(1.75rem, 4.5vw, 2.3rem)/1.2 var(--display); }
 .catalog { max-width: 46rem; margin-inline: auto; padding-top: .4rem; }
 .wide-catalog { max-width: 65rem; }
@@ -278,6 +282,6 @@ h1:focus { outline: none; }
   .hero h1 { font-size: clamp(1.55rem, 7.9vw, 1.9rem); }
   .portrait { height: min(125%, 58vw); top: 5%; bottom: auto; right: -13%; }
   .catalog-row { gap: .37rem; }
-  .club-hero .club-actions { display: grid; grid-template-columns: 1fr 1.2fr; gap: .45rem; }
+  .club-hero .club-actions { gap: .45rem; }
   .club-hero .club-actions > * { padding-inline: .42rem; font-size: .75rem; }
 }

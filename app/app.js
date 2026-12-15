@@ -240,19 +240,17 @@ function showFreeMaterials() {
   view.append(materials);
 }
 
-function showClub(route) {
+function showClub() {
   view.append(document.querySelector("#club").content.cloneNode(true));
   const club = view.querySelector(".club-page");
   club.prepend(backButton());
-  const join = actions(catalog.screens[route]).find(action => action.url);
-  for (const slot of club.querySelectorAll("[data-club-join]")) {
-    slot.replaceWith(externalLink("Вступить через Telegram", join.url, "primary"));
+  for (const link of club.querySelectorAll("#club-site, [data-telegram]")) {
+    const url = telegram?.initData && link.dataset.telegram ? link.dataset.telegram : link.href;
+    link.replaceWith(externalLink(link.textContent, url, link.className));
   }
-  const clubSite = club.querySelector("#club-site");
-  clubSite.replaceWith(externalLink(clubSite.textContent, clubSite.href, clubSite.className));
-  club.querySelector("#club-terms").replaceWith(
-    externalLink("Условия на сайте клуба", "https://learn.boarin.ru/club#tariffs", "secondary"),
-  );
+  if (telegram?.initData) {
+    for (const total of club.querySelectorAll(".web-total")) total.hidden = true;
+  }
   for (const button of club.querySelectorAll("[data-club-section]")) {
     button.addEventListener("click", () => {
       const section = document.getElementById(button.dataset.clubSection);
@@ -367,7 +365,7 @@ function show(route, focus = false) {
   view.querySelector(".club-preview-video")?.pause();
   view.replaceChildren();
   if (route === catalog.home) showHome();
-  else if (route === "pb:club") showClub(route);
+  else if (route === "pb:club") showClub();
   else if (route === "pb:materials") showFreeMaterials();
   else showArticle(route);
   for (const tab of document.querySelectorAll(".nav [data-route]")) {
