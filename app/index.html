@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131211">
+  <meta name="description" content="Аудиопрактики, подкасты и разборы Андрея Боярина о тревоге, отношениях и общении.">
+  <title>Психология Боярина</title>
+  <script>
+    try {
+      if (localStorage.getItem("boyarin-theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell header-inner">
+      <button type="button" class="brand" data-route="pb:home" aria-label="Психология Боярина, главная">
+        <span>Психология<br>Боярина</span>
+      </button>
+      <nav class="nav" aria-label="Разделы">
+        <button type="button" data-route="pb:audio" data-related-routes="pb:package">Аудио</button>
+        <button type="button" data-route="pb:materials" data-related-routes="pb:free pb:channel pb:films">Бесплатно</button>
+        <button type="button" data-route="pb:club">Клуб</button>
+      </nav>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Включить светлую тему" title="Включить светлую тему">
+        <span class="theme-icon" aria-hidden="true">☀</span>
+        <span class="theme-label" aria-hidden="true">Светлая тема</span>
+      </button>
+    </div>
+  </header>
+  <main class="shell" id="view">
+    <p role="status">Загружаем библиотеку…</p>
+  </main>
+  <section id="player-bar" class="player-bar" aria-label="Аудиоплеер" hidden>
+    <div class="player-inner">
+      <div class="player-meta">
+        <div>
+          <p id="track-title" class="track-title"></p>
+          <p class="track-author">Андрей Боярин</p>
+        </div>
+        <button type="button" id="close-player" class="close-player" aria-label="Закрыть плеер">×</button>
+      </div>
+      <div class="player-controls">
+        <button type="button" id="play-toggle" class="player-toggle" aria-label="Воспроизвести">
+          <span class="play-icon" aria-hidden="true">▶</span>
+        </button>
+        <div class="player-timeline">
+          <div class="scrubber">
+            <div id="player-wave" aria-hidden="true"></div>
+            <input id="seek" type="range" min="0" max="0" value="0" step="0.1" aria-label="Позиция записи" disabled>
+          </div>
+          <div class="player-times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+        </div>
+      </div>
+      <audio id="audio-player" preload="none" hidden></audio>
+      <p id="audio-error" role="status" hidden>Запись сейчас недоступна. Попробуй открыть её ещё раз.</p>
+    </div>
+  </section>
+  <template id="home">
+    <section class="hero">
+      <img class="portrait" src="portrait.png" alt="Андрей Боярин">
+      <div class="hero-content">
+        <h1>Начни с того, что тревожит сейчас</h1>
+        <p>Материалы Андрея Боярина о тревоге, отношениях и общении.</p>
+      </div>
+    </section>
+
+    <nav class="home-menu" aria-label="Основные разделы">
+      <button type="button" class="home-menu-card" data-route="pb:audio" aria-labelledby="home-audio-label" aria-describedby="home-audio-description">
+        <strong id="home-audio-label">Аудио-проработки и медитации</strong>
+        <span id="home-audio-description">13 записей для самостоятельной практики</span>
+        <span class="home-menu-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="home-menu-card" data-route="pb:materials" aria-labelledby="home-materials-label" aria-describedby="home-materials-description">
+        <strong id="home-materials-label">Бесплатные материалы</strong>
+        <span id="home-materials-description">Медитации, посты, подкасты и разборы</span>
+        <span class="home-menu-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="home-menu-card" data-route="pb:club" aria-labelledby="home-club-label" aria-describedby="home-club-description">
+        <strong id="home-club-label">Клуб «Жить»</strong>
+        <span id="home-club-description">Уроки, практики и чат участников</span>
+        <span class="home-menu-arrow" aria-hidden="true">›</span>
+      </button>
+    </nav>
+
+    <section class="home-section" aria-labelledby="start-title">
+      <h2 id="start-title">С чего начать</h2>
+      <div class="grid">
+        <button type="button" class="start-card" data-route="pb:channel:762">
+          <span class="card-type">Подкаст · 7 минут</span>
+          <strong>Когда тревога начинает нарастать</strong>
+          <span aria-hidden="true" class="arrow">↗</span>
+        </button>
+        <button type="button" class="start-card" data-route="pb:channel:1121">
+          <span class="card-type">Пост</span>
+          <strong>Когда хочется отдалиться от партнёра</strong>
+          <span aria-hidden="true" class="arrow">↗</span>
+        </button>
+        <button type="button" class="start-card" data-route="pb:channel:548">
+          <span class="card-type">Подкаст · 17 минут</span>
+          <strong>Когда трудно попросить о том, что нужно</strong>
+          <span aria-hidden="true" class="arrow">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="home-section" id="home-contact"></div>
+  </template>
+  <template id="free-materials">
+    <section class="catalog" aria-labelledby="free-materials-title">
+      <h1 id="free-materials-title">Бесплатные материалы</h1>
+      <div class="catalog-list">
+        <button type="button" class="catalog-row" data-route="pb:free">
+          <strong>Бесплатные медитации</strong><span class="arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="catalog-row" data-route="pb:channel">
+          <strong>Посты и подкасты</strong><span class="arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="catalog-row" data-route="pb:films">
+          <strong>Разборы фильмов</strong><span class="arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </section>
+  </template>
+  <template id="club">
+    <article class="club-page">
+      <section class="club-hero" aria-labelledby="club-title">
+        <p class="club-byline">Андрей Боярин · психолог без цензуры</p>
+        <img class="club-portrait" src="portrait.png" alt="" width="640" height="640">
+        <h1 id="club-title">
+          <span class="club-title-kicker">Выйти из цикла —</span>
+          <span class="club-title-word">Жить</span>
+          <span class="club-title-subtitle">а не бороться с <strong>тревогой</strong></span>
+        </h1>
+        <p class="club-lead">Найти опору внутри и выйти из страхов — того, что в голове, что вокруг и что подумают люди. Жить по-своему: в ладу с собой, с близкими и с миром.</p>
+        <div class="club-actions">
+          <a id="club-site" class="primary" href="https://learn.boarin.ru/club">На сайт клуба</a>
+          <button type="button" class="secondary" data-club-section="club-inside">Заглянуть внутрь</button>
+        </div>
+      </section>
+
+      <section class="club-section club-method" aria-labelledby="club-method-title">
+        <h2 id="club-method-title">В чём суть клуба</h2>
+        <p>Допустим, после разговора ты прокручиваешь каждую фразу и гадаешь, что о тебе подумали. В клубе можно взять этот случай, разобрать его по уроку и записать, что происходило в теле и какие мысли приходили. В следующем разговоре будет проще заметить знакомую реакцию и попробовать ответить иначе.</p>
+        <p>Уроки и задания проходишь в своём темпе. Под уроками можно задавать вопросы, а в чате обсуждать, что получилось и где ты застрял.</p>
+      </section>
+
+      <section class="club-section" aria-labelledby="club-library-title">
+        <h2 id="club-library-title">Что уже есть в клубе</h2>
+        <p>Эти материалы открываются с первого дня.</p>
+        <div class="club-library">
+          <div class="club-feature">
+            <h3>Полный тренинг по тревоге</h3>
+            <p>Пять блоков в записи. В них есть уроки, аудиопрактики, анкета для самонаблюдения и задания.</p>
+          </div>
+          <div class="club-feature">
+            <h3>«Созависимые отношения»</h3>
+            <p>Две части, почти два часа. Андрей разбирает, как возникает зависимость от партнёра и почему мы снова выбираем знакомый сценарий.</p>
+          </div>
+          <div class="club-feature">
+            <h3>Библиотека уроков</h3>
+            <p>Пять видео о группах схем, уроки о саморегуляции и травме, два разбора о картине мира и урок об опоре на себя.</p>
+          </div>
+          <div class="club-feature">
+            <h3>Медитации и рабочие тетради</h3>
+            <p>Базовая медитация mindfulness и «Проработка опорных точек». Есть дневник осознанности и таблица чувств с инструкцией.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="club-section club-inside" id="club-inside" aria-labelledby="club-inside-title">
+        <h2 id="club-inside-title" tabindex="-1">Как выглядит клуб изнутри</h2>
+        <p>Три примера из архива Telegram-канала клуба. Нажми на изображение, чтобы рассмотреть детали.</p>
+        <div class="club-shots">
+          <figure class="club-shot">
+            <button type="button" data-club-shot aria-label="Увеличить: с чего начинается клуб" aria-haspopup="dialog">
+              <img src="assets/club/post-start.webp" alt="Начало публикации «Схемы. Найди свою» с указанием, с какого материала начать" width="890" height="928" loading="lazy">
+              <span class="club-zoom" aria-hidden="true">↗</span>
+            </button>
+            <figcaption>С чего начинаешь</figcaption>
+          </figure>
+          <figure class="club-shot">
+            <button type="button" data-club-shot aria-label="Увеличить: публикация с уроком" aria-haspopup="dialog">
+              <img src="assets/club/post-lesson.webp" alt="Начало публикации об уроке по саморегуляции и работе с эмоциями" width="890" height="820" loading="lazy">
+              <span class="club-zoom" aria-hidden="true">↗</span>
+            </button>
+            <figcaption>Как выглядит публикация с уроком</figcaption>
+          </figure>
+          <figure class="club-shot">
+            <button type="button" data-club-shot aria-label="Увеличить: медитация и материалы к уроку" aria-haspopup="dialog">
+              <img src="assets/club/post-practice.webp" alt="Публикации с базовой медитацией mindfulness, дневником осознанности и таблицей чувств" width="890" height="932" loading="lazy">
+              <span class="club-zoom" aria-hidden="true">↗</span>
+            </button>
+            <figcaption>Что дают для практики</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="club-preview-heading">Попробуй уроки клуба</h3>
+        <div class="club-lessons">
+          <article class="club-lesson" data-clip="foundation">
+            <img class="club-lesson-cover" src="assets/club/lesson-foundation.webp" alt="Кадр из урока о том, как формируется личность" width="960" height="540" loading="lazy">
+            <div class="club-lesson-copy">
+              <p class="club-kicker">Полный урок · 27 минут</p>
+              <h4>С чего начинается человек</h4>
+              <p>Как формируется личность и почему опыт, который мы давно забыли, может влиять на то, чего мы ждём от других.</p>
+              <button type="button" class="secondary" data-club-lesson="club-lesson-foundation" aria-haspopup="dialog" aria-label="Открыть превью урока «С чего начинается человек»">Открыть превью</button>
+            </div>
+            <template id="club-lesson-foundation">
+              <p>Андрей объясняет, как ребёнок по поведению взрослых вокруг учится понимать, чего ожидать от мира и близких людей.</p>
+              <ul class="club-lesson-outline">
+                <li>Как детские представления о безопасности и любви складываются из повседневного опыта.</li>
+                <li>Почему прошлый опыт влияет на то, как мы читаем реакцию другого человека.</li>
+              </ul>
+            </template>
+          </article>
+          <article class="club-lesson" data-clip="emotions">
+            <img class="club-lesson-cover" src="assets/club/lesson-emotions.webp" alt="Кадр из урока о саморегуляции" width="714" height="402" loading="lazy">
+            <div class="club-lesson-copy">
+              <p class="club-kicker">Полный урок · 35 минут</p>
+              <h4>Саморегуляция и работа с эмоциями</h4>
+              <p>Почему после разговора может долго держаться напряжение и как разобрать эту реакцию с помощью дневника чувств.</p>
+              <button type="button" class="secondary" data-club-lesson="club-lesson-emotions" aria-haspopup="dialog" aria-label="Открыть превью урока «Саморегуляция и работа с эмоциями»">Открыть превью</button>
+            </div>
+            <template id="club-lesson-emotions">
+              <p>Андрей предлагает проследить, что произошло в теле, какая мысль появилась и что ты сделал дальше.</p>
+              <ul class="club-lesson-outline">
+                <li><span>02:11</span> Как связаны действия, ощущения и мысли</li>
+                <li><span>27:54</span> Как вести дневник чувств</li>
+                <li><span>29:12</span> Как пользоваться таблицей эмоций</li>
+              </ul>
+              <p><strong>После урока</strong> можно взять один недавний разговор и записать, что ты почувствовал в теле, какая мысль мелькнула и как ты отреагировал.</p>
+            </template>
+          </article>
+          <article class="club-lesson" data-clip="honesty">
+            <img class="club-lesson-cover" src="assets/club/lesson-honesty.webp" alt="Кадр из урока о честности с собой" width="960" height="540" loading="lazy">
+            <div class="club-lesson-copy">
+              <p class="club-kicker">Полный урок · 30 минут</p>
+              <h4>Честность с собой</h4>
+              <p>Как замечать собственные оправдания и разбираться в реакциях, которые повторяются в отношениях.</p>
+              <button type="button" class="secondary" data-club-lesson="club-lesson-honesty" aria-haspopup="dialog" aria-label="Открыть превью урока «Честность с собой»">Открыть превью</button>
+            </div>
+            <template id="club-lesson-honesty">
+              <p>Андрей разбирает, как прошлый опыт влияет на наши реакции и почему бывает легче объяснять поведение других, чем увидеть, что происходит с нами.</p>
+              <ul class="club-lesson-outline">
+                <li>Как распознать привычное оправдание.</li>
+                <li>Способы заметить знакомую реакцию, пока разговор ещё продолжается.</li>
+              </ul>
+            </template>
+          </article>
+          <article class="club-lesson" data-clip="trauma">
+            <img class="club-lesson-cover" src="assets/club/lesson-trauma.webp" alt="Кадр из урока о том, как травма меняет восприятие" width="960" height="540" loading="lazy">
+            <div class="club-lesson-copy">
+              <p class="club-kicker">Полный урок · 30 минут</p>
+              <h4>Психика и травма</h4>
+              <p>Почему в близких отношениях иногда возвращаются старые реакции и как в них узнать свой прошлый опыт.</p>
+              <button type="button" class="secondary" data-club-lesson="club-lesson-trauma" aria-haspopup="dialog" aria-label="Открыть превью урока «Психика и травма»">Открыть превью</button>
+            </div>
+            <template id="club-lesson-trauma">
+              <p>В уроке Андрей говорит о страхе остаться одному и о том, как он может влиять на выбор во взрослом возрасте.</p>
+              <ul class="club-lesson-outline">
+                <li><span>04:39</span> Как страх и стыд влияют на поведение</li>
+                <li><span>16:15</span> Как детский опыт сказывается на близких отношениях</li>
+                <li><span>25:21</span> Почему люди возвращаются к знакомым болезненным сценариям</li>
+              </ul>
+            </template>
+          </article>
+        </div>
+
+        <dialog class="club-preview-dialog" aria-labelledby="club-preview-title">
+          <header class="club-dialog-header">
+            <h3 id="club-preview-title"></h3>
+            <form method="dialog">
+              <button type="submit" class="club-dialog-close" aria-label="Закрыть превью" autofocus>×</button>
+            </form>
+          </header>
+          <div class="club-preview-content"></div>
+        </dialog>
+      </section>
+
+      <section class="club-section" id="club-program" aria-labelledby="club-program-title">
+        <h2 id="club-program-title" tabindex="-1">Программа</h2>
+        <p>Сначала ты разбираешься со своими реакциями. Дальше смотришь, как они проявляются рядом с близкими и в общении с другими людьми.</p>
+        <div class="club-program">
+          <div class="club-step">
+            <div>
+              <p class="club-kicker">Я с собой</p>
+              <h3>Тревога</h3>
+            </div>
+            <div>
+              <p>Начинаешь с полного тренинга. Уроки идут в таком порядке.</p>
+              <ol>
+                <li>Разобраться, как проявляется тревога и что может её усиливать.</li>
+                <li>Потренировать дыхание и управление вниманием.</li>
+                <li>Научиться замечать и называть эмоции.</li>
+                <li>Распознать схемы, которые повторяются в твоих реакциях.</li>
+                <li>Посмотреть, как травмирующий опыт связан с реакциями сегодня.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="club-step">
+            <div>
+              <p class="club-kicker">Я с близкими</p>
+              <h3>Отношения</h3>
+            </div>
+            <p>Опора на себя, близость и созависимость. Разбираешь, почему можешь соглашаться из страха потерять близкого человека и как замечать момент, когда разговор снова идёт по знакомому кругу.</p>
+          </div>
+          <div class="club-step">
+            <div>
+              <p class="club-kicker">Я с миром</p>
+              <h3>Общение</h3>
+            </div>
+            <p>Границы, страх чужой оценки и сложные разговоры. Как попросить о нужном, сказать «нет» и говорить о разногласиях, когда привычнее промолчать.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="club-section" aria-labelledby="club-fit-title">
+        <h2 id="club-fit-title">Кому подойдёт</h2>
+        <ul class="club-fit">
+          <li>Ты по десять минут переписываешь простое сообщение и переживаешь, как его воспримут.</li>
+          <li>В отношениях часто терпишь до последнего и отдаляешься, когда обида уже накопилась.</li>
+          <li>Уже многое знаешь из книг и подкастов и хочешь применять это в конкретных ситуациях.</li>
+        </ul>
+      </section>
+
+      <section class="club-section club-membership" aria-labelledby="club-membership-title">
+        <h2 id="club-membership-title">Как вступить</h2>
+        <p>Оба варианта дают доступ к урокам, практикам, рабочим тетрадям и чату на оплаченный период.</p>
+        <div class="club-prices">
+          <div class="club-price"><span>1 месяц</span><strong>4 000 ₽</strong></div>
+          <div class="club-price"><span>3 месяца</span><strong>10 000 ₽</strong></div>
+        </div>
+        <div class="club-actions">
+          <span data-club-join></span>
+          <span id="club-terms"></span>
+        </div>
+      </section>
+    </article>
+  </template>
+</body>
+</html>
