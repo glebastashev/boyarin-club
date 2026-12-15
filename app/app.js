@@ -14,13 +14,10 @@ let currentAudio = null;
 
 function syncTheme() {
   const light = document.documentElement.dataset.theme === "light";
-  const label = light ? "Тёмная тема" : "Светлая тема";
   const action = light ? "Включить тёмную тему" : "Включить светлую тему";
   const background = light ? "#ffffff" : "#131211";
   themeToggle.setAttribute("aria-label", action);
   themeToggle.title = action;
-  themeToggle.querySelector(".theme-icon").textContent = light ? "☾" : "☀";
-  themeToggle.querySelector(".theme-label").textContent = label;
   document.querySelector('meta[name="theme-color"]').content = background;
   if (telegram?.initData && telegram.isVersionAtLeast("6.9")) {
     telegram.setHeaderColor(background);
@@ -228,8 +225,6 @@ function showHome() {
   if (routes.every(route => catalog.visuals[route])) {
     starters.replaceChildren(...routes.map(route => mediaTile(route, catalog.visuals[route])));
   }
-  const contact = actions(catalog.screens[catalog.home]).find(action => action.url);
-  view.querySelector("#home-contact").append(externalLink("Записаться на диагностику", contact.url, "secondary"));
 }
 
 function backButton() {
@@ -466,6 +461,8 @@ async function init() {
     if (!response.ok) throw new Error("Catalog unavailable");
     catalog = await response.json();
     catalog.visuals ??= {};
+    const contact = actions(catalog.screens[catalog.home]).find(action => action.url);
+    if (contact) document.querySelector(".nav").append(externalLink("Диагностика", contact.url, "diagnostic"));
     history.replaceState({ trail: [catalog.home] }, "");
     document.addEventListener("click", event => {
       const trigger = event.target.closest("[data-route]");

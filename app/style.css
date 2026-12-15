@@ -24,12 +24,15 @@ a { color: var(--accent-ink); }
 .header { border-bottom: 1px solid var(--line); background: var(--bg); }
 .header-inner { display: flex; min-height: 4.25rem; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { border: 0; background: none; padding: 0; text-align: left; font-size: .84rem; line-height: 1.12; font-weight: 700; }
+.brand span { display: block; }
 .nav { display: flex; align-items: center; gap: clamp(.05rem, 1.5vw, 1rem); margin-inline-start: auto; }
-.nav button { min-height: 2.75rem; border: 0; padding: .55rem .55rem; background: none; font-size: .875rem; color: var(--muted); border-radius: .4rem; }
-.nav button:hover, .nav button[aria-current="page"] { color: var(--cream); background: var(--surface-raised); }
-.theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: .35rem .65rem; white-space: nowrap; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); font-size: .78rem; }
+.nav :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; border: 0; padding: .55rem; background: none; text-decoration: none; font-size: .875rem; color: var(--muted); border-radius: .4rem; }
+.nav .diagnostic { color: var(--accent-ink); font-weight: 600; }
+.nav :is(button, a):hover, .nav button[aria-current="page"] { color: var(--cream); background: var(--surface-raised); }
+.theme-toggle { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); color: var(--accent-ink); }
 .theme-toggle:hover { background: var(--surface-raised); }
-.theme-icon { font-size: 1rem; line-height: 1; color: var(--accent-ink); }
+.theme-toggle svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:root:not([data-theme="light"]) .theme-moon, :root[data-theme="light"] .theme-sun { display: none; }
 #view { padding-block: 1.25rem 3rem; }
 .hero { position: relative; overflow: hidden; isolation: isolate; min-height: 17rem; display: grid; align-items: center; border: 1px solid var(--line); border-radius: 1rem; background: #1d1714 url('hero.webp') center / cover no-repeat; }
 .hero::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #161311 9%, #161311ef 35%, #1613114a 72%, #16131107), linear-gradient(0deg, #1613119c, transparent 45%); }
@@ -229,9 +232,7 @@ h1:focus { outline: none; }
   .header-inner { min-height: 3.7rem; gap: .35rem; }
   .brand { font-size: .73rem; }
   .nav { gap: 0; }
-  .nav button { font-size: .73rem; padding: .55rem .31rem; }
-  .theme-toggle { flex: 0 0 2.75rem; padding: .35rem; }
-  .theme-label { display: none; }
+  .nav :is(button, a) { font-size: .8rem; padding: .55rem .4rem; }
   #view { padding-top: .75rem; }
   .hero { min-height: 10.7rem; }
   .hero h1 { max-width: 11ch; font-size: clamp(1.95rem, 8.1vw, 3.45rem); }
@@ -265,12 +266,17 @@ h1:focus { outline: none; }
   .film-gallery .media-caption strong { font-size: .86rem; }
   .start-card { min-height: 4.45rem; padding: .7rem .8rem; }
 }
+@media (max-width: 500px) {
+  .header-inner { display: grid; grid-template-columns: 1fr auto; gap: 0 .45rem; padding-block: .35rem .05rem; }
+  .brand { font-size: .95rem; }
+  .brand span { display: inline; }
+  .theme-toggle { grid-column: 2; grid-row: 1; }
+  .nav { grid-column: 1 / -1; grid-row: 2; margin-inline: -.2rem; justify-content: space-between; }
+  .nav :is(button, a) { min-width: 2.75rem; padding-inline: .2rem; font-size: clamp(.75rem, 3.6vw, .9rem); }
+}
 @media (max-width: 380px) {
-  .header-inner { display: grid; grid-template-columns: 1fr auto; gap: .15rem .45rem; padding-block: .3rem .1rem; }
-  .theme-toggle { grid-column: 2; grid-row: 1; padding-inline: .6rem; }
-  .theme-label { display: inline; }
-  .nav { grid-column: 1 / -1; grid-row: 2; margin-inline-start: 0; }
-  .nav button { flex: 1; min-height: 2.4rem; }
+  .hero h1 { font-size: clamp(1.55rem, 7.9vw, 1.9rem); }
+  .portrait { height: min(125%, 58vw); top: 5%; bottom: auto; right: -13%; }
   .catalog-row { gap: .37rem; }
   .club-hero .club-actions { display: grid; grid-template-columns: 1fr 1.2fr; gap: .45rem; }
   .club-hero .club-actions > * { padding-inline: .42rem; font-size: .75rem; }
