@@ -768,7 +768,7 @@ html{scroll-padding-top:66px}
     <div class="rev-more-wrap"><button class="btn ghost on-light" id="revMore" type="button">Смотреть ещё</button></div>
     <div class="chan">
       <h3>Листайте в канале,<br>пока палец не устанет</h3>
-      <div class="chan-phone"><video autoplay muted loop playsinline preload="metadata" poster="../img/channel-poster.jpg"><source src="../img/channel-scroll-2.mp4" type="video/mp4"></video></div>
+      <div class="chan-phone"><video width="480" height="890" autoplay muted loop playsinline preload="metadata" poster="../img/channel-poster.jpg"><source src="../img/channel-scroll-2.mp4" type="video/mp4"></video></div>
       <p class="chan-note">И это меньше десятой части. Остальное листается в канале с отзывами.</p>
     </div>
     <div class="mt center"><a class="btn" href="#join">Хочу в этот список</a></div>
@@ -984,6 +984,18 @@ document.querySelectorAll('.video-play[data-kin]').forEach(function(b){
 <script>
 (function(){
   var T=function(){return document.getElementById('join');};
+  if(location.hash==='#join' && document.fonts){
+    var interrupted=false;
+    var stopAlign=function(){interrupted=true;};
+    var inputs=['wheel','touchstart','pointerdown','keydown'];
+    inputs.forEach(function(evt){window.addEventListener(evt,stopAlign,{passive:true});});
+    window.addEventListener('load',function(){
+      document.fonts.ready.then(function(){
+        inputs.forEach(function(evt){window.removeEventListener(evt,stopAlign);});
+        if(!interrupted && location.hash==='#join' && T()) T().scrollIntoView({behavior:'instant',block:'start'});
+      });
+    },{once:true});
+  }
   document.querySelectorAll('a[href="#join"]').forEach(function(a){
     a.addEventListener('click',function(e){
       var t=T(); if(!t) return; e.preventDefault();
