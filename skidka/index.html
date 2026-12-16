@@ -154,41 +154,55 @@ h2.h-sec{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:cl
 .author-num li::before{content:"";position:absolute;left:0;top:.6em;width:.4em;height:.4em;border-radius:50%;background:var(--orange)}
 
 /* PRICING */
-.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
-.pcard{display:flex;flex-direction:column;padding:clamp(20px,2.6vw,30px);border:1px solid var(--cream-line);border-radius:var(--r-lg);background:#fff}
-.pcard.dark{background:var(--dark);color:var(--on-dark);border-color:var(--dark);box-shadow:0 30px 64px -40px rgba(19,18,17,.45)}
-.pcard .ptag{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.1rem;font-weight:650;letter-spacing:-.03em}
-.pcard .badge{padding:4px 9px;border-radius:20px;background:var(--orange-soft);color:#ac3610;font-size:.73rem;font-weight:600;letter-spacing:0}
-.pcard.dark .badge{background:#492616;color:#ffa982}
-.pcard .ptop{font-size:clamp(2.45rem,4.6vw,3.15rem);line-height:1.04;letter-spacing:-.055em;font-weight:700;margin:.45em 0 .17em;white-space:nowrap}
-.pcard .ptop del{font-size:.37em;font-weight:500;letter-spacing:-.03em;vertical-align:.32em;color:var(--ink-soft);text-decoration-thickness:1px}
+#join{padding-block:clamp(36px,5vw,66px)}
+#join .wrap{max-width:1190px}
+#join .sec-head{margin-bottom:clamp(22px,3vw,34px)}
+#join .lead{margin-top:.6rem;text-wrap:balance}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,20px)}
+.pcard{--pad:clamp(16px,2vw,24px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 25px -18px #30291f55}
+.pcard.dark{background:var(--dark);color:var(--on-dark);box-shadow:0 30px 64px -40px #13121173}
+.plan-head{position:relative;overflow:hidden;padding:1.05rem var(--pad) 1rem;background:linear-gradient(112deg,#f8e6cd,#f7c592);color:#321c13}
+.plan-head.month{background:linear-gradient(112deg,#231e1b,#623224);color:#fff5e6}
+.plan-head.quarter{background:linear-gradient(112deg,#c73d12,#ff803e);color:#fff9ec}
+.plan-head .landscape{position:absolute;inset:0 0 0 auto;width:52%;height:100%;pointer-events:none}
+.plan-head .ptag{position:relative;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(1.75rem,3.2vw,2.35rem);line-height:1.04;letter-spacing:.005em;text-transform:uppercase}
+.plan-head .badge{display:block;font:700 .67rem/1.2 'Inter',sans-serif;letter-spacing:.12em;margin-bottom:.42rem}
+.plan-info{padding:1rem var(--pad) 0}
+.pcard .ptop{display:flex;align-items:center;gap:.3em;font-size:clamp(2rem,3.6vw,2.6rem);line-height:1.08;letter-spacing:-.05em;font-weight:700;margin:0 0 .14em;white-space:nowrap}
+.pcard .ptop del{font-size:.4em;font-weight:500;letter-spacing:-.03em;color:var(--ink-soft);text-decoration-thickness:1px}
 .pcard.dark .ptop del{color:#b8b5ae}
-.pcard .pdesc,.pcard .pnote{color:var(--ink-soft);font-size:.91rem;line-height:1.5}
+.pcard .pdesc,.pcard .pnote{color:var(--ink-soft);font-size:.85rem;line-height:1.45}
 .pcard.dark .pdesc,.pcard.dark .pnote{color:#d1cfc8}
-.pcard .pnote{margin:1.15rem 0 1.45rem;border-top:1px solid var(--cream-line);padding-top:1rem}
-.pcard.dark .pnote{border-color:var(--dark-line)}
-.pcard .btn{width:100%;margin-top:auto;padding:14px 8px;min-height:50px;font-size:.9rem;line-height:1.3;letter-spacing:0}
+.pcard .included{list-style:none;margin:1rem var(--pad) 0;border-block:1px solid var(--cream-line);padding:1.05rem 0;display:grid;gap:.9rem}
+.pcard.dark .included{border-color:var(--dark-line)}
+.pcard .included li{display:grid;grid-template-columns:1.28rem 1fr;gap:.65rem;font-size:.9rem;line-height:1.42;letter-spacing:-.012em;color:var(--ink-soft)}
+.pcard.dark .included li{color:#d1cfc8}
+.pcard .included strong{color:var(--ink);font-weight:650}
+.pcard.dark .included strong{color:#fff}
+.pcard .included svg{width:1.24rem;height:1.24rem;fill:none;stroke:#c34116;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;margin-top:.04rem}
+.pcard.dark .included svg{stroke:#ff8755}
+.pcard .pnote{margin:auto var(--pad) 0;padding-block:1rem}
+.pcard .pnote a{font-weight:600;text-decoration:underline;text-underline-offset:.15em}
+.pcard .btn{margin:0 var(--pad) var(--pad);padding:14px 7px;min-height:50px;font-size:.9rem;line-height:1.3;letter-spacing:0}
 .pcard.light .btn{background:var(--dark);box-shadow:none}
 .pcard.light a.btn:hover{background:#37342f}
 .pcard.dark a.btn{background:#cb4115}
 .pcard.dark a.btn:hover{background:#b1350f}
 .pcard a.btn:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 .pcard .btn svg{width:18px;height:18px;flex:none}
-.pcard .ptag,.pcard .badge{white-space:nowrap}
-.pcard .pnote a{font-weight:600;text-decoration:underline;text-underline-offset:.15em}
-@media(min-width:831px) and (max-width:990px){
-  .pcard{padding:18px}
-  .pcard .ptag{font-size:1rem;gap:4px}
-  .pcard .badge{padding:4px 6px;font-size:.69rem}
-  .pcard .btn{font-size:.85rem}
-}
 #join .payment-note{max-width:660px;margin:1.6rem auto 0;color:var(--ink-soft);font-size:var(--fs-small);line-height:1.55;text-align:center}
+@media(min-width:831px) and (max-width:990px){
+  .plan-head .badge{font-size:.62rem;letter-spacing:.08em}
+  .pcard .btn{font-size:.85rem}
+  .pcard .included li{font-size:.85rem;gap:.48rem}
+}
 @media(max-width:830px){
-  .price-grid{grid-template-columns:1fr;max-width:460px;margin-inline:auto;gap:16px}
-  .pcard{padding:22px}
-  .pcard .ptop{margin-top:.35em}
-  .pcard .pnote{margin:.9rem 0 1rem;padding-top:.8rem}
-  #join .sec-head,#join .payment-note{max-width:460px}
+  .price-grid{grid-template-columns:1fr;max-width:480px;margin-inline:auto;gap:24px}
+  .pcard{--pad:clamp(16px,5vw,24px)}
+  .plan-head .ptag{font-size:2.1rem}
+  .pcard .ptop{font-size:2.3rem}
+  .pcard .included li{font-size:.95rem}
+  #join .sec-head,#join .payment-note{max-width:480px}
 }
 
 /* COMPARE */
@@ -309,6 +323,7 @@ details[open] .sign::after{transform:translate(-50%,-50%) scaleY(0)}
 
 /* NAV */
 html{scroll-padding-top:66px}
+html:has(#join:target){scroll-behavior:auto}
 .nav{position:fixed;top:0;left:0;right:0;z-index:900;transform:translateY(-100%);transition:transform .3s ease;background:rgba(19,18,17,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--dark-line)}
 .nav.show{transform:translateY(0)}
 .nav-in{max-width:var(--maxw);margin-inline:auto;padding:.62em clamp(20px,5vw,40px);display:flex;align-items:center;justify-content:space-between;gap:1.4em}
@@ -325,7 +340,7 @@ html{scroll-padding-top:66px}
 .nav.open .nav-burger span:nth-child(1){top:9px;transform:rotate(45deg)}
 .nav.open .nav-burger span:nth-child(2){opacity:0}
 .nav.open .nav-burger span:nth-child(3){top:9px;transform:rotate(-45deg)}
-@media(max-width:760px){
+@media(max-width:960px){
   .nav-links{position:absolute;top:100%;left:0;right:0;background:rgba(19,18,17,.97);backdrop-filter:blur(10px);flex-direction:column;gap:0;padding:0;border-bottom:1px solid var(--dark-line);max-height:0;overflow:hidden;transition:max-height .3s ease}
   .nav.open .nav-links{max-height:70vh}
   .nav-links a{display:block;padding:.95em clamp(20px,5vw,40px);border-top:1px solid var(--dark-line);font-size:1rem}
@@ -782,27 +797,89 @@ html{scroll-padding-top:66px}
   <div class="wrap">
     <div class="sec-head center">
       <h2 class="h-sec" id="plans-title">Выбери срок участия</h2>
-      <p class="lead">На всех тарифах открыт весь клуб «Жить». Внутри 13 медитаций и аудиопроработок, тренинги, закрытые разборы и ответы Андрея на вопросы.</p>
+      <p class="lead">На любом тарифе с первого дня открыты все материалы клуба «Жить».</p>
     </div>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs>
+        <g id="plan-sun">
+          <circle r="31"/>
+          <g fill="none" stroke="currentColor" stroke-width=".85">
+            <circle r="39" opacity=".62"/><circle r="48" opacity=".38"/><circle r="59" opacity=".22"/>
+          </g>
+        </g>
+        <g id="plan-audio"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4"/></g>
+        <g id="plan-lessons"><rect x="2" y="3.5" width="20" height="15" rx="3"/><path d="m10 8 5 3-5 3zM8 21h8"/></g>
+        <g id="plan-films"><path d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10 2 5l18-3 1 5zM7 4.2l3.2 4.6M14 3l3 4.7"/></g>
+        <g id="plan-questions"><path d="M15 3H6a4 4 0 0 0-4 4v11l4-3h9a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4ZM8 9h.01M11 9h.01M14 9h.01M10 18h7l4 3v-8"/></g>
+      </defs>
+    </svg>
     <div class="price-grid">
       <article class="pcard light">
-        <h3 class="ptag">7 дней <span class="badge">Пробный</span></h3>
-        <p class="ptop">770 ₽</p>
-        <p class="pdesc">Без автопродления</p>
-        <p class="pnote">Доступ открываем вручную. После оплаты напиши <a href="https://t.me/andrei_boyarin" target="_blank" rel="noopener noreferrer">Андрею</a>.</p>
+        <div class="plan-head week">
+          <svg class="landscape" viewBox="0 0 180 96" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+            <use href="#plan-sun" x="116" y="58" fill="#f25422" color="#bf4819"/>
+            <path fill="#eda061" d="M0 96Q44 86 71 69T126 62T180 54V96Z"/>
+            <path fill="#d45822" d="M0 96C78 94 101 58 180 71V96Z"/>
+            <path fill="#9a3318" d="M48 96C123 92 138 70 180 65V96Z"/>
+          </svg>
+          <h3 class="ptag"><span class="badge">Пробный доступ</span>7 дней</h3>
+        </div>
+        <div class="plan-info">
+          <p class="ptop">770 ₽</p>
+          <p class="pdesc">Один раз, без автопродления</p>
+        </div>
+        <ul class="included" aria-label="Что входит в тариф">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-audio"/></svg><span><strong>13 медитаций и аудиопроработок</strong> с голосом Андрея</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-lessons"/></svg><span><strong>Тренинги и уроки</strong> об отношениях, созависимости, тревоге, внутренних опорах, РПП и коммуникации</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-films"/></svg><span><strong>Закрытые разборы</strong> фильмов, интервью и подкастов</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-questions"/></svg><span><strong>Ответы Андрея на вопросы</strong> и возможность предложить тему следующего разбора</span></li>
+        </ul>
+        <p class="pnote">После оплаты напиши <a href="https://t.me/andrei_boyarin" target="_blank" rel="noopener noreferrer">Андрею</a>, чтобы получить доступ к клубу.</p>
         <a class="btn" href="https://t.me/tribute/app?startapp=pOcT" target="_blank" rel="noopener noreferrer" aria-label="Оплатить в Telegram — 7 дней"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.1c-.5-.4-1.3-.3-2.4.1L2.8 9.6c-1.6.6-1.9 1.5-.3 2l4.3 1.3 10.3-6.4c.5-.3.9-.1.5.3l-8.4 7.6-.3 4.3c.5 0 .8-.2 1.1-.5l2.1-2.1 4.4 3.3c1.1.8 1.9.4 2.2-1L22 4.8c.1-.8.1-1.3-.3-1.7Z"/></svg>Оплатить в Telegram</a>
       </article>
       <article class="pcard light">
-        <h3 class="ptag">1 месяц</h3>
-        <p class="ptop">2 900 ₽ <del>4 000 ₽</del></p>
-        <p class="pdesc">Ежемесячная подписка</p>
+        <div class="plan-head month">
+          <svg class="landscape" viewBox="0 0 180 96" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+            <use href="#plan-sun" x="116" y="44" fill="#ff732f" color="#ff9d63"/>
+            <path fill="#a74623" d="M0 96Q44 86 71 69T126 62T180 54V96Z"/>
+            <path fill="#6d2e1c" d="M0 96C78 94 101 58 180 71V96Z"/>
+            <path fill="#2e1e19" d="M48 96C123 92 138 70 180 65V96Z"/>
+          </svg>
+          <h3 class="ptag"><span class="badge">Подписка</span>1 месяц</h3>
+        </div>
+        <div class="plan-info">
+          <p class="ptop">2 900 ₽ <del>4 000 ₽</del></p>
+          <p class="pdesc">За месяц участия</p>
+        </div>
+        <ul class="included" aria-label="Что входит в тариф">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-audio"/></svg><span><strong>13 медитаций и аудиопроработок</strong> с голосом Андрея</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-lessons"/></svg><span><strong>Тренинги и уроки</strong> об отношениях, созависимости, тревоге, внутренних опорах, РПП и коммуникации</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-films"/></svg><span><strong>Закрытые разборы</strong> фильмов, интервью и подкастов</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-questions"/></svg><span><strong>Ответы Андрея на вопросы</strong> и возможность предложить тему следующего разбора</span></li>
+        </ul>
         <p class="pnote">Автопродление каждый месяц. Отменить можно в Tribute.</p>
         <a class="btn" href="https://t.me/tribute/app?startapp=s1gmZ" target="_blank" rel="noopener noreferrer" aria-label="Оплатить в Telegram — 1 месяц"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.1c-.5-.4-1.3-.3-2.4.1L2.8 9.6c-1.6.6-1.9 1.5-.3 2l4.3 1.3 10.3-6.4c.5-.3.9-.1.5.3l-8.4 7.6-.3 4.3c.5 0 .8-.2 1.1-.5l2.1-2.1 4.4 3.3c1.1.8 1.9.4 2.2-1L22 4.8c.1-.8.1-1.3-.3-1.7Z"/></svg>Оплатить в Telegram</a>
       </article>
       <article class="pcard dark">
-        <h3 class="ptag">3 месяца <span class="badge">Выгода 1 200 ₽</span></h3>
-        <p class="ptop">7 500 ₽ <del>10 000 ₽</del></p>
-        <p class="pdesc">По 2 500 ₽ в месяц</p>
+        <div class="plan-head quarter">
+          <svg class="landscape" viewBox="0 0 180 96" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+            <use href="#plan-sun" x="116" y="34" fill="#fff0bd" color="#ffebc1"/>
+            <path fill="#ef6322" d="M0 96Q44 86 71 69T126 62T180 54V96Z"/>
+            <path fill="#b73716" d="M0 96C78 94 101 58 180 71V96Z"/>
+            <path fill="#65251a" d="M48 96C123 92 138 70 180 65V96Z"/>
+          </svg>
+          <h3 class="ptag"><span class="badge">Выгода 1 200 ₽</span>3 месяца</h3>
+        </div>
+        <div class="plan-info">
+          <p class="ptop">7 500 ₽ <del>10 000 ₽</del></p>
+          <p class="pdesc">По 2 500 ₽ в месяц</p>
+        </div>
+        <ul class="included" aria-label="Что входит в тариф">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-audio"/></svg><span><strong>13 медитаций и аудиопроработок</strong> с голосом Андрея</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-lessons"/></svg><span><strong>Тренинги и уроки</strong> об отношениях, созависимости, тревоге, внутренних опорах, РПП и коммуникации</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-films"/></svg><span><strong>Закрытые разборы</strong> фильмов, интервью и подкастов</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plan-questions"/></svg><span><strong>Ответы Андрея на вопросы</strong> и возможность предложить тему следующего разбора</span></li>
+        </ul>
         <p class="pnote">Автопродление раз в 3 месяца. Отменить можно в Tribute.</p>
         <a class="btn" href="https://t.me/tribute/app?startapp=s1gn0" target="_blank" rel="noopener noreferrer" aria-label="Оплатить в Telegram — 3 месяца"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.1c-.5-.4-1.3-.3-2.4.1L2.8 9.6c-1.6.6-1.9 1.5-.3 2l4.3 1.3 10.3-6.4c.5-.3.9-.1.5.3l-8.4 7.6-.3 4.3c.5 0 .8-.2 1.1-.5l2.1-2.1 4.4 3.3c1.1.8 1.9.4 2.2-1L22 4.8c.1-.8.1-1.3-.3-1.7Z"/></svg>Оплатить в Telegram</a>
       </article>
@@ -986,16 +1063,25 @@ document.querySelectorAll('.video-play[data-kin]').forEach(function(b){
 <script>
 (function(){
   var T=function(){return document.getElementById('join');};
-  if(location.hash==='#join' && document.fonts){
-    var interrupted=false;
-    var stopAlign=function(){interrupted=true;};
+  if(location.hash==='#join'){
+    // Images and fonts above the plans can finish loading after the initial anchor jump.
     var inputs=['wheel','touchstart','pointerdown','keydown'];
+    var watching=true;
+    function alignPlans(){
+      if(watching && location.hash==='#join' && T()) T().scrollIntoView({behavior:'instant',block:'start'});
+    }
+    var observer=window.ResizeObserver ? new ResizeObserver(alignPlans) : null;
+    function stopAlign(){
+      watching=false;
+      if(observer) observer.disconnect();
+      inputs.forEach(function(evt){window.removeEventListener(evt,stopAlign);});
+    }
     inputs.forEach(function(evt){window.addEventListener(evt,stopAlign,{passive:true});});
+    if(observer) observer.observe(document.body);
     window.addEventListener('load',function(){
-      document.fonts.ready.then(function(){
-        inputs.forEach(function(evt){window.removeEventListener(evt,stopAlign);});
-        if(!interrupted && location.hash==='#join' && T()) T().scrollIntoView({behavior:'instant',block:'start'});
-      });
+      if(document.fonts) document.fonts.ready.then(alignPlans);
+      requestAnimationFrame(alignPlans);
+      setTimeout(stopAlign,2500);
     },{once:true});
   }
   document.querySelectorAll('a[href="#join"]').forEach(function(a){
