@@ -154,24 +154,40 @@ h2.h-sec{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:cl
 .author-num li::before{content:"";position:absolute;left:0;top:.6em;width:.4em;height:.4em;border-radius:50%;background:var(--orange)}
 
 /* PRICING */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,22px);align-items:stretch}
-.price-grid.two{grid-template-columns:repeat(2,1fr);max-width:680px;margin-inline:auto}
-@media(max-width:760px){.price-grid,.price-grid.two{grid-template-columns:1fr;max-width:420px}}
-.pcard{border-radius:var(--r-lg);padding:clamp(28px,3.4vw,40px);display:flex;flex-direction:column}
-.pcard.light{background:#fff;border:1px solid var(--cream-line)}
-.pcard.dark{background:var(--dark);color:var(--on-dark);box-shadow:0 30px 64px -40px rgba(19,18,17,.45)}
-.pcard .ptop{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(2.7rem,6.2vw,3.9rem);line-height:.82;letter-spacing:.01em;margin:.2em 0;white-space:nowrap}
-.pcard.light .ptop{color:var(--ink)} .pcard .ptop span{font-size:.34em;color:var(--orange)}
-.pcard .pdesc{font-size:.97rem;margin-bottom:1em}
-.pcard.light .pdesc{color:var(--ink-soft)} .pcard.dark .pdesc{color:var(--on-dark-soft)}
-.pcard ul{list-style:none;display:flex;flex-direction:column;gap:.55em;margin:.5em 0 1.4em}
-.pcard li{position:relative;padding-left:1.5em;font-size:.95rem;line-height:1.4}
-.pcard.light li{color:var(--ink-soft)} .pcard.dark li{color:var(--on-dark-soft)}
-.pcard li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:700}
-.pcard .btn{width:100%;margin-top:auto}
-.pcard .pnote{font-size:var(--fs-small);margin-top:.9em}
-.pcard.light .pnote{color:var(--ink-mute)} .pcard.dark .pnote{color:var(--on-dark-mute)}
-.pcard .ptag{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:.3em}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.pcard{display:flex;flex-direction:column;padding:clamp(20px,2.6vw,30px);border:1px solid var(--cream-line);border-radius:var(--r-lg);background:#fff}
+.pcard.dark{background:var(--dark);color:var(--on-dark);border-color:var(--dark);box-shadow:0 30px 64px -40px rgba(19,18,17,.45)}
+.pcard .ptag{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:1.1rem;font-weight:650;letter-spacing:-.03em}
+.pcard .badge{padding:4px 9px;border-radius:20px;background:var(--orange-soft);color:#ac3610;font-size:.73rem;font-weight:600;letter-spacing:0}
+.pcard.dark .badge{background:#492616;color:#ffa982}
+.pcard .ptop{font-size:clamp(2.45rem,4.6vw,3.15rem);line-height:1.04;letter-spacing:-.055em;font-weight:700;margin:.45em 0 .17em;white-space:nowrap}
+.pcard .pdesc,.pcard .pnote{color:var(--ink-soft);font-size:.91rem;line-height:1.5}
+.pcard.dark .pdesc,.pcard.dark .pnote{color:#d1cfc8}
+.pcard .pnote{margin:1.15rem 0 1.45rem;border-top:1px solid var(--cream-line);padding-top:1rem}
+.pcard.dark .pnote{border-color:var(--dark-line)}
+.pcard .btn{width:100%;margin-top:auto;padding:14px 8px;min-height:50px;font-size:.9rem;line-height:1.3;letter-spacing:0}
+.pcard.light .btn{background:var(--dark);box-shadow:none}
+.pcard.light a.btn:hover{background:#37342f}
+.pcard.dark a.btn{background:#cb4115}
+.pcard.dark a.btn:hover{background:#b1350f}
+.pcard a.btn:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.pcard .btn svg{width:18px;height:18px;flex:none}
+.pcard .ptag,.pcard .badge{white-space:nowrap}
+.pcard .pnote a{font-weight:600;text-decoration:underline;text-underline-offset:.15em}
+@media(min-width:831px) and (max-width:990px){
+  .pcard{padding:18px}
+  .pcard .ptag{font-size:1rem;gap:4px}
+  .pcard .badge{padding:4px 6px;font-size:.69rem}
+  .pcard .btn{font-size:.85rem}
+}
+#join .payment-note{max-width:660px;margin:1.6rem auto 0;color:var(--ink-soft);font-size:var(--fs-small);line-height:1.55;text-align:center}
+@media(max-width:830px){
+  .price-grid{grid-template-columns:1fr;max-width:460px;margin-inline:auto;gap:16px}
+  .pcard{padding:22px}
+  .pcard .ptop{margin-top:.35em}
+  .pcard .pnote{margin:.9rem 0 1rem;padding-top:.8rem}
+  #join .sec-head,#join .payment-note{max-width:460px}
+}
 
 /* COMPARE */
 .cmp{width:100%;border-collapse:collapse;margin-top:clamp(22px,3vw,34px)}
@@ -540,7 +556,7 @@ html{scroll-padding-top:66px}
 <!-- ЧТО УЖЕ ЕСТЬ ВНУТРИ -->
 <section class="s-dark s-pad" id="inside">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Что уже есть внутри</span><h2 class="h-sec">Заходишь — и всё это сразу доступно</h2><p class="lead">Клуб живёт в закрытом Telegram и на альтернативной платформе (работает без VPN). Всё в записи, проходишь в своём темпе.</p></div>
+    <div class="sec-head"><span class="eyebrow">Что уже есть внутри</span><h2 class="h-sec">Заходишь — и всё это сразу доступно</h2><p class="lead">Материалы клуба собраны в закрытом канале Telegram. Уроки в записи, проходишь в своём темпе.</p></div>
 
     <div class="in-start">
       <div>
@@ -602,14 +618,14 @@ html{scroll-padding-top:66px}
       <div class="dept wide">
         <div class="in-ico">💬</div><h3>Сообщество</h3>
         <div class="dept-grid g3" style="margin-top:.4em">
-          <p>Комментарии под каждым уроком и отдельный чат участников.</p>
+          <p>Обсуждаем уроки в комментариях под постами закрытого канала.</p>
           <p>Можно задавать вопросы и получать обратную связь.</p>
           <p>Навигация по клубу: понятно, с чего начать и куда двигаться дальше.</p>
         </div>
       </div>
     </div>
 
-    <div class="in-soon"><b>🔜 Скоро</b><span>В ноябре — большая тема РПП, с практиками для самостоятельной проработки.</span></div>
+    <div class="in-soon"><b>РПП</b><span>Уроки о расстройствах пищевого поведения и практики для самостоятельной работы.</span></div>
     <div class="mt"><a class="btn" href="#join">Открыть доступ</a></div>
   </div>
 </section>
@@ -637,7 +653,7 @@ html{scroll-padding-top:66px}
 <!-- ТРЕНИНГ 5 блоков -->
 <section class="s-light s-pad" id="training">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Главное в клубе · твой первый месяц</span><h2 class="h-sec">Тренинг от тревоги целиком</h2><p class="lead">Тот самый тренинг, который отдельно стоит 30 000 ₽, — это твой первый месяц в клубе за 3000 ₽. Пять блоков по порядку:</p></div>
+    <div class="sec-head"><span class="eyebrow">Программа клуба</span><h2 class="h-sec">Тренинг от тревоги целиком</h2><p class="lead">Тренинг целиком входит в каждый тариф. В нём пять блоков, которые можно проходить в своём темпе.</p></div>
     <div class="dept-grid">
       <div class="dept"><div class="dept-head"><span class="num">01</span><h3>Диагностика</h3></div><p>Даю анкету и чек-лист, по которым ты сам разберёшь, где корень — в голове или в теле. Половина того, что зовут тревогой, — это убитый сон, желудок и гормоны.</p><span class="tag">Уносишь: понимание, с чем имеешь дело. Часть людей здесь идёт к врачу — и это честно.</span></div>
       <div class="dept"><div class="dept-head"><span class="num">02</span><h3>Саморегуляция</h3></div><p>Кнопка, которой себя выключаешь из паники. Аудио-практики дыхания под мой голос и работа с вниманием — учишься ловить мысль и отличать реальную от пустой.</p><span class="tag">Уносишь: умение успокоить себя за минуту, без таблетки.</span></div>
@@ -759,29 +775,37 @@ html{scroll-padding-top:66px}
   </div>
 </section>
 
-<!-- ЦЕНА-РАЗВИЛКА -->
-<section class="s-light s-pad" id="join">
+<!-- ТАРИФЫ -->
+<section class="s-light s-pad" id="join" aria-labelledby="plans-title">
   <div class="wrap">
-    <div class="sec-head center"><h2 class="h-sec">Тарифы</h2><p class="lead">Один клуб, два способа зайти. Чем длиннее период — тем дешевле.</p></div>
-    <div class="price-grid two">
-      <div class="pcard light">
-        <div class="ptag">Месяц</div>
-        <div style="font-size:1rem;color:var(--ink-mute);text-decoration:line-through;line-height:1;margin-bottom:.15em">4000 ₽</div><div class="ptop">3000 ₽<span> /мес</span></div>
-        <div class="pdesc">Тренинг от тревоги — это твой первый месяц.</div>
-        <ul><li>Весь тренинг от тревоги — первый месяц</li><li>Новая тема каждый месяц</li><li>Эфиры, подкасты, разборы фильмов</li><li>Сообщество и куратор</li></ul>
-        <button class="btn ghost on-light pay-open" data-pay="month">Оплатить — 3000 ₽</button>
-        <p class="pnote">Оплачивайте в любой валюте</p>
-      </div>
-      <div class="pcard dark">
-        <div class="ptag">3 месяца · выгоднее</div>
-        <div style="font-size:1rem;color:rgba(240,239,234,.5);text-decoration:line-through;line-height:1;margin-bottom:.15em">10 000 ₽</div><div class="ptop">7500 ₽<span> /3 мес</span></div>
-        <div class="pdesc">Тревога → отношения → коммуникация. Все три ступени подряд. Экономия 1500 ₽ против помесячной.</div>
-        <ul><li>Всё из тарифа «Месяц»</li><li>Три ступени подряд, без перерыва</li><li>Темп, в котором меняется жизнь, а не настроение</li><li>Доступ на 3 месяца</li></ul>
-        <button class="btn pay-open" data-pay="q">Оплатить — 7500 ₽</button>
-        <p class="pnote">Оплачивайте в любой валюте</p>
-      </div>
+    <div class="sec-head center">
+      <h2 class="h-sec" id="plans-title">Выбери срок участия</h2>
+      <p class="lead">На всех тарифах открыт весь клуб «Жить». Внутри 13 медитаций и аудиопроработок, тренинги, закрытые разборы и ответы Андрея на вопросы.</p>
     </div>
-    <p class="mt center muted-l" style="max-width:700px;margin-inline:auto">Отдельно один тренинг стоит 30 000 ₽. В клубе вы получаете его и все дополнительные материалы за 3000 ₽/мес.</p>
+    <div class="price-grid">
+      <article class="pcard light">
+        <h3 class="ptag">7 дней <span class="badge">Пробный</span></h3>
+        <p class="ptop">900 ₽</p>
+        <p class="pdesc">Без автопродления</p>
+        <p class="pnote">Доступ открываем вручную. После оплаты напиши <a href="https://t.me/andrei_boyarin" target="_blank" rel="noopener noreferrer">Андрею</a>.</p>
+        <a class="btn" href="https://t.me/tribute/app?startapp=pOcT" target="_blank" rel="noopener noreferrer" aria-label="Оплатить в Telegram — 7 дней"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.1c-.5-.4-1.3-.3-2.4.1L2.8 9.6c-1.6.6-1.9 1.5-.3 2l4.3 1.3 10.3-6.4c.5-.3.9-.1.5.3l-8.4 7.6-.3 4.3c.5 0 .8-.2 1.1-.5l2.1-2.1 4.4 3.3c1.1.8 1.9.4 2.2-1L22 4.8c.1-.8.1-1.3-.3-1.7Z"/></svg>Оплатить в Telegram</a>
+      </article>
+      <article class="pcard light">
+        <h3 class="ptag">1 месяц</h3>
+        <p class="ptop">3 900 ₽</p>
+        <p class="pdesc">Ежемесячная подписка</p>
+        <p class="pnote">Автопродление каждый месяц. Отменить можно в Tribute.</p>
+        <a class="btn" href="https://t.me/tribute/app?startapp=s1gmZ" target="_blank" rel="noopener noreferrer" aria-label="Оплатить в Telegram — 1 месяц"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.1c-.5-.4-1.3-.3-2.4.1L2.8 9.6c-1.6.6-1.9 1.5-.3 2l4.3 1.3 10.3-6.4c.5-.3.9-.1.5.3l-8.4 7.6-.3 4.3c.5 0 .8-.2 1.1-.5l2.1-2.1 4.4 3.3c1.1.8 1.9.4 2.2-1L22 4.8c.1-.8.1-1.3-.3-1.7Z"/></svg>Оплатить в Telegram</a>
+      </article>
+      <article class="pcard dark">
+        <h3 class="ptag">3 месяца <span class="badge">Выгода 1 800 ₽</span></h3>
+        <p class="ptop">9 900 ₽</p>
+        <p class="pdesc">По 3 300 ₽ в месяц</p>
+        <p class="pnote">Автопродление раз в 3 месяца. Отменить можно в Tribute.</p>
+        <a class="btn" href="https://t.me/tribute/app?startapp=s1gn0" target="_blank" rel="noopener noreferrer" aria-label="Оплатить в Telegram — 3 месяца"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.1c-.5-.4-1.3-.3-2.4.1L2.8 9.6c-1.6.6-1.9 1.5-.3 2l4.3 1.3 10.3-6.4c.5-.3.9-.1.5.3l-8.4 7.6-.3 4.3c.5 0 .8-.2 1.1-.5l2.1-2.1 4.4 3.3c1.1.8 1.9.4 2.2-1L22 4.8c.1-.8.1-1.3-.3-1.7Z"/></svg>Оплатить в Telegram</a>
+      </article>
+    </div>
+    <p class="payment-note">Оплата через Tribute в Telegram. Перед подтверждением проверь итоговую сумму с учётом возможной комиссии.</p>
   </div>
 </section>
 
@@ -796,7 +820,7 @@ html{scroll-padding-top:66px}
       <tr><td>Приложения для медитации и сна</td><td>~500 ₽/мес</td></tr>
       <tr><td>Цена несостоявшейся жизни на избеганиях</td><td>не измеряется</td></tr>
     </table>
-    <p class="mt"><span class="hl">Один месяц клуба — 3000 ₽.</span> <span class="muted-d">Примерно одна сессия у психолога — и в десять раз дешевле отдельного тренинга.</span></p>
+    <p class="mt"><span class="hl">Один месяц клуба — 3 900 ₽.</span> <span class="muted-d">Если оплатить сразу три месяца, каждый обойдётся в 3 300 ₽.</span></p>
     <div class="mt"><a class="btn" href="#join">Это выгоднее — беру</a></div>
   </div>
 </section>
@@ -814,12 +838,12 @@ html{scroll-padding-top:66px}
 </section>
 
 
-<!-- ГАРАНТИЯ -->
+<!-- ПЕРВЫЙ ШАГ -->
 <section class="s-light s-pad">
   <div class="wrap read center">
-    <h2 class="h-sec">Первый месяц — посмотреть и решить</h2>
-    <p class="lead mt muted-l">Заходишь за 3000 ₽ — внутри сразу всё: тренинг, материалы, эфиры, чат. Не твоё — отписываешься в один клик, доступ остаётся до конца оплаченного месяца. Без «а что именно не понравилось» и без удержаний.</p>
-    <div class="mt"><a class="btn" href="#join">Попробовать месяц</a></div>
+    <h2 class="h-sec">С чего начать в клубе</h2>
+    <p class="lead mt muted-l">Попробуй базовую медитацию на 18 минут. Потом выбери урок на тему, которая волнует тебя сейчас, и задай Андрею вопрос в комментариях.</p>
+    <div class="mt"><a class="btn" href="#join">Выбрать тариф</a></div>
   </div>
 </section>
 
@@ -829,12 +853,12 @@ html{scroll-padding-top:66px}
     <div class="sec-head center"><h2 class="h-sec">Частые вопросы</h2></div>
     <div class="faq">
       <details class="qa"><summary>Я уже пробовал, мне не помогло<span class="sign"></span></summary><div class="ans">Скорее всего, начинали не с того конца — с детства на первой сессии. Здесь детство последнее, ты подходишь к нему уже с инструментами. Другой порядок — другой результат.</div></details>
-      <details class="qa"><summary>Почему подписка, а не разовая покупка<span class="sign"></span></summary><div class="ans">Потому что тревога не лечится за месяц и не живёт отдельно от отношений и общения. Клуб — это среда, в которой работа доходит до результата, а не курс, который кончился.</div></details>
+      <details class="qa"><summary>Чем пробная неделя отличается от подписки?<span class="sign"></span></summary><div class="ans">Пробную неделю можно оформить один раз. Материалы те же. Через 7 дней пробный доступ закончится без повторного списания. Если захочешь остаться, выбери подписку на месяц или три.</div></details>
       <details class="qa"><summary>Я на антидепрессантах. Мне можно?<span class="sign"></span></summary><div class="ans">Клуб не отменяет и не заменяет назначения врача. Это работа с психологической механикой тревоги параллельно. Решения о препаратах — только с твоим врачом.</div></details>
       <details class="qa"><summary>А если у меня острое состояние?<span class="sign"></span></summary><div class="ans">Если сейчас клиническая депрессия, частые панические атаки или мысли уйти из жизни — тебе сначала к врачу, а не на курс. Это честно.</div></details>
-      <details class="qa"><summary>Зайду, пройду тренинг — могу отписаться?<span class="sign"></span></summary><div class="ans">Да, в любой момент. Но большинство остаётся, потому что дальше идёт работа с тем, где тревога реально мешает — отношения, общение.</div></details>
+      <details class="qa"><summary>Зайду, пройду тренинг — могу отписаться?<span class="sign"></span></summary><div class="ans">Да. Автопродление подписки можно отключить в Tribute в Telegram. Доступ сохранится до конца оплаченного периода.</div></details>
       <details class="qa"><summary>А я могу не достигнуть результата?<span class="sign"></span></summary><div class="ans">Это будет достаточно сложно. К цели не приходят только те, кто совсем не делает практику. Клуб работает при одном условии — твоей включённости.</div></details>
-      <details class="qa"><summary>Я живу за границей — смогу оплатить?<span class="sign"></span></summary><div class="ans">Да. Подойдёт любая платёжная карта (VISA, MasterCard, МИР), а также Apple Pay и Google Pay.</div></details>
+      <details class="qa"><summary>Я живу за границей — смогу оплатить?<span class="sign"></span></summary><div class="ans">Открой тариф в Telegram. Tribute покажет доступные способы оплаты и итоговую сумму до списания.</div></details>
       <details class="qa"><summary>Боярин жёсткий, мне бы помягче<span class="sign"></span></summary><div class="ans">Тогда не сюда. Это для тех, кому надоели мягкие подходы и общие слова.</div></details>
     </div>
     <div class="mt center"><a class="btn" href="#join">Вопросов нет — начинаю</a></div>
@@ -955,30 +979,6 @@ document.querySelectorAll('.video-play[data-kin]').forEach(function(b){
     document.querySelectorAll('.rev-shot[data-tier="'+(step+1)+'"]').forEach(function(el){el.classList.remove('rev-hidden');});
     if(step>=2) btn.style.display='none';
   });
-})();
-</script>
-<style>
-.pay-modal{position:fixed;inset:0;z-index:10000;background:rgba(8,7,6,.9);backdrop-filter:blur(5px);display:none;place-items:center;padding:clamp(10px,3vw,28px)}
-.pay-modal.open{display:grid}
-.pay-modal-box{position:relative;width:min(480px,94vw);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 40px 90px -30px #000}
-.pay-modal-x{position:absolute;top:8px;right:8px;z-index:2;width:38px;height:38px;border-radius:50%;border:none;background:rgba(0,0,0,.06);color:#131211;font-size:22px;line-height:1;cursor:pointer}
-.pay-modal-x:hover{background:rgba(0,0,0,.12)}
-.pay-modal .pay-widget{width:100%}
-.pay-modal iframe{width:100%!important;border:0;display:block;border-radius:16px}
-</style>
-<div class="pay-modal" id="payModalMonth"><div class="pay-modal-box"><button class="pay-modal-x" aria-label="Закрыть">×</button><div class="pay-widget"><script id="c57b0bf8b15d48110961c985d22d3a7e78c7f9ce" src="https://boarin.getcourse.ru/pl/lite/widget/script?id=1619427"></script></div></div></div>
-<div class="pay-modal" id="payModalQ"><div class="pay-modal-box"><button class="pay-modal-x" aria-label="Закрыть">×</button><div class="pay-widget"><script id="b0bce564ed8b8fc4a20af56502a8a8902854bdf2" src="https://boarin.getcourse.ru/pl/lite/widget/script?id=1619428"></script></div></div></div>
-<script>
-(function(){
-  function closeAll(){document.querySelectorAll('.pay-modal.open').forEach(function(m){m.classList.remove('open');});document.body.style.overflow='';}
-  document.querySelectorAll('#join .pay-open').forEach(function(b){
-    b.addEventListener('click',function(){
-      var m=document.getElementById('payModal'+(b.dataset.pay==='q'?'Q':'Month'));
-      if(m){m.classList.add('open');document.body.style.overflow='hidden';}
-    });
-  });
-  document.querySelectorAll('.pay-modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.pay-modal-x'))closeAll();});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
 })();
 </script>
 <script>
